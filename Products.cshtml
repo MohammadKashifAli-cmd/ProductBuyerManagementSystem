@@ -1,0 +1,97 @@
+﻿@model List<UserAuthApp.Models.Product>
+@{
+    ViewBag.Title = "Manage Products";
+}
+
+<h2>Manage Products</h2>
+
+<div style="display:flex; gap:20px; align-items:flex-start;">
+
+    <!-- LEFT: Add Product Form -->
+    <div style="flex:1; border:1px solid #ccc; padding:15px; border-radius:8px;">
+        <h3>Add Product</h3>
+        <form method="post" action="@Url.Action("AddProduct", "Product")">
+            <label>Product Name</label><br />
+            <input type="text" name="Name" placeholder="Product Name" required /><br /><br />
+
+            <label>Category</label><br />
+            <input type="text" name="Category" placeholder="Category" required /><br /><br />
+
+            <label>Price</label><br />
+            <input type="number" step="0.01" name="Price" placeholder="Price" required /><br /><br />
+
+            <label>Quantity</label><br />
+            <input type="number" name="Quantity" placeholder="Quantity" required /><br /><br />
+
+            <label>Description</label><br />
+            <input type="text" name="Description" placeholder="Description" /><br /><br />
+
+            <button type="submit">Add Product</button>
+        </form>
+        <!-- Success/Error Messages -->
+        @if (TempData["Success"] != null)
+        {<p style="color:green">@TempData["Success"]</p>}
+        @if (TempData["Error"] != null)
+        {<p style="color:red">@TempData["Error"]</p>}
+
+        <div class="mt-3">
+            <a href="@Url.Action("Dashboard", "Account")" class="btn btn-primary">⬅ Back to Dashboard</a>
+        </div>
+    </div>
+
+    <!-- RIGHT: Product List -->
+    <div style="flex:2; border:1px solid #ccc; padding:15px; border-radius:8px;">
+        <h3>Product List</h3>
+
+        <!-- Search bar -->
+        <input type="text" id="searchInput" placeholder="Search products..."
+               style="margin-bottom:10px; padding:5px; width:50%;" />
+
+        <table border="1" cellpadding="5" width="100%" id="productTable">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+
+            @foreach (var p in Model)
+            {
+                <tr data-id="@p.Id">
+                    <td>@p.Id</td>
+                    <td>
+                        <span class="view name">@p.Name</span>
+                        <input class="edit name" type="text" value="@p.Name" name="Name" style="display:none;" />
+                    </td>
+                    <td>
+                        <span class="view category">@p.Category</span>
+                        <input class="edit category" type="text" value="@p.Category" name="Category" style="display:none;" />
+                    </td>
+                    <td>
+                        <span class="view price">@p.Price</span>
+                        <input class="edit price" type="number" step="0.01" value="@p.Price" name="Price" style="display:none;" />
+                    </td>
+                    <td>
+                        <span class="view quantity">@p.Quantity</span>
+                        <input class="edit quantity" type="number" value="@p.Quantity" name="Quantity" style="display:none;" />
+                    </td>
+                    <td>
+                        <span class="view description">@p.Description</span>
+                        <input class="edit description" type="text" value="@p.Description" name="Description" style="display:none;" />
+                    </td>
+                    <td>
+                        <a href="#" class="editLink">Edit</a>
+                        <a href="#" class="updateLink" style="display:none;">Update</a>
+                        <a href="#" class="cancelLink" style="display:none;">Cancel</a>
+                        <a href="#" class="deleteLink" style="margin-left:5px;">Delete</a>
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>
+
+<script src="~/Scripts/Products.js"></script>

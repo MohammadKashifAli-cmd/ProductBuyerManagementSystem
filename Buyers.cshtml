@@ -1,0 +1,93 @@
+﻿@model List<UserAuthApp.Models.Buyer>
+@{
+    ViewBag.Title = "Manage Buyers";
+}
+
+<h2>Manage Buyers</h2>
+
+<div style="display:flex; gap:20px; align-items:flex-start;">
+
+    <!-- LEFT: Add Buyer Form -->
+    <div style="flex:1; border:1px solid #ccc; padding:15px; border-radius:8px;">
+        <h3>Add Buyer</h3>
+        <form method="post" action="@Url.Action("AddBuyer", "Buyer")">
+            <label>Buyer Name</label><br />
+            <input type="text" name="Name" placeholder="Buyer Name" required /><br /><br />
+
+            <label>Email</label><br />
+            <input type="email" name="Email" placeholder="Email" required /><br /><br />
+
+            <label>Phone Number</label><br />
+            <input type="text" name="PhoneNumber" placeholder="Phone Number" required /><br /><br />
+
+            <label>Address</label><br />
+            <input type="text" name="Address" placeholder="Address" /><br /><br />
+
+            <button type="submit">Add Buyer</button>
+        </form>
+        <!-- Success/Error Messages -->
+        @if (TempData["Success"] != null)
+        {<p style="color:green">@TempData["Success"]</p>}
+        @if (TempData["Error"] != null)
+        {<p style="color:red">@TempData["Error"]</p>}
+
+        <div class="mt-3">
+            <a href="@Url.Action("Dashboard", "Account")" class="btn btn-primary">⬅ Back to Dashboard</a>
+        </div>
+    </div>
+
+    <!-- RIGHT: Buyer List -->
+    <div style="flex:2; border:1px solid #ccc; padding:15px; border-radius:8px;">
+        <h3>Buyer List</h3>
+
+        <!-- Buyer Search -->
+        <div style="margin-bottom:15px; padding:10px; border:1px solid #ccc; border-radius:8px; background:#f9f9f9;">
+            <h4>Search Buyers</h4>
+            <input type="text" id="buyerSearchInput" placeholder="Search by name, email, phone, or address..."
+                   style="padding:5px; width:300px;" />
+            <button id="clearBuyerSearch" style="padding:5px 10px; margin-left:10px;">Clear</button>
+        </div>
+
+        <table border="1" cellpadding="5" width="100%" id="buyerTable">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Action</th>
+            </tr>
+
+            @foreach (var b in Model)
+            {
+                <tr data-id="@b.Id">
+                    <td>@b.Id</td>
+                    <td>
+                        <span class="view name">@b.Name</span>
+                        <input class="edit name" type="text" value="@b.Name" name="Name" style="display:none;" />
+                    </td>
+                    <td>
+                        <span class="view email">@b.Email</span>
+                        <input class="edit email" type="email" value="@b.Email" name="Email" style="display:none;" />
+                    </td>
+                    <td>
+                        <span class="view phone">@b.PhoneNumber</span>
+                        <input class="edit phone" type="text" value="@b.PhoneNumber" name="PhoneNumber" style="display:none;" />
+                    </td>
+                    <td>
+                        <span class="view address">@b.Address</span>
+                        <input class="edit address" type="text" value="@b.Address" name="Address" style="display:none;" />
+                    </td>
+                    <td>
+                        <a href="#" class="editLink">Edit</a>
+                        <a href="#" class="updateLink" style="display:none;">Update</a>
+                        <a href="#" class="cancelLink" style="display:none;">Cancel</a>
+                        <a href="#" class="deleteLink" style="margin-left:5px;">Delete</a>
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>
+
+<script src="~/Scripts/Buyers.js"></script>
